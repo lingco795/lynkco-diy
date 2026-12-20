@@ -55,7 +55,7 @@
 
 - **常量**：
   - `X-Ca-Key`: `"204644386"`
-  - `APP_SECRET`: `"QCl7udM3PB9cOIOwquwPglikFQnzJRsX"`
+  - `APP_SECRET`: `<UAA_H5_SECRET，见 secrets.properties>`
   - `X-Ca-Signature-Method`: `"HmacSHA256"`
   - `X-Ca-Signature-Headers`: `"X-Ca-Key,X-Ca-Timestamp,X-Ca-Nonce,X-Ca-Signature-Method"`
 
@@ -97,7 +97,7 @@
 部分强风控写入接口（如 `/app/signature/secret`、`/up/api/v1/user/sign/upgrade/secured`、`/up/api/v1/user/sign/upgrade`、`/up/api/v1/user/sign/supplementSign`）仅放行原生客户端 Key，使用 H5 Key `204644386` 会返回 `HTTP 403 {"raw":"Unauthorized Consumer"}`。
 
 - **原生 AliCloud 常量**（源自 `libkeyvault.so` / `Constants.java`）：
-  - `X-Ca-Key`: `"203760416"`，`APP_SECRET`: `"e1msl9aqd101gfcjpo873hrs5jg752og"`
+  - `X-Ca-Key`: `"203760416"`，`APP_SECRET`: `<UAA_NATIVE_SECRET，见 secrets.properties>`
   - `X-Ca-Appcode`: `"SWGeelyCode"`、`Ca_version`: `"1"`、`User-Agent`: `"ALIYUN-ANDROID-UA"`
   - `Accept`: `"application/json; charset=utf-8"`
   - `Content-Type`: 有请求体为 `"application/json; charset=utf-8"`（且计算 `Content-MD5 = Base64(MD5(bodyBytes))`）；GET 为 `"application/x-www-form-urlencoded; charset=utf-8"`（`Content-MD5` 为空）
@@ -138,9 +138,9 @@
 - **WhiteBox 密钥（已从 `WhiteBoxInfo` 运行时内存还原并验证匹配抓包签名）**：
   - `X-APP-ID`: `"GEELYCNCH001M0001"`
   - `X-API-SIGNATURE-VERSION`: `"2.1"`
-  - `GRIC_APP_SECRET`: `"e70024ed24bda3cbd4a6295ed3fac5aa"`
-  - `AES_KEY`（16 字节）: `"2cd8bafdd1c4789a"`
-  - `AES_IV`（16 字节）: `"765a61ce8a29a2e1"`
+  - `GRIC_APP_SECRET`: `<GRIC_APP_SECRET，见 secrets.properties>`
+  - `AES_KEY`（16 字节）: `<GRIC_AES_KEY，见 secrets.properties>`
+  - `AES_IV`（16 字节）: `<GRIC_AES_IV，见 secrets.properties>`
 
 - **VIN 加密（`X-VEHICLE-IDENTIFIER`）**：
   - 算法：`AES/CBC/PKCS5Padding`（128-bit PKCS7 填充），密钥 `AES_KEY`，IV `AES_IV`，输出 Base64。

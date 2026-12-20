@@ -36,6 +36,7 @@ import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from secret_config import get  # noqa: E402
 from verify_signature import sign as gric_sign  # noqa: E402
 
 SESSION_FILE = os.path.abspath(
@@ -45,8 +46,9 @@ UA = "https://app-services.lynkco.com.cn"
 GRIC_API = "https://gric-api.geely.com"
 
 # H5 渠道（API_DOCUMENTATION.md §2.1），线上验证通过
+# 密钥来自 secrets.properties / 环境变量，不在源码硬编码
 H5_KEY = "204644386"
-H5_SECRET = "QCl7udM3PB9cOIOwquwPglikFQnzJRsX"
+H5_SECRET = get("UAA_H5_SECRET", required=True)
 
 NO_PROXY = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 

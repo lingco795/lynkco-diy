@@ -1,8 +1,19 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// 从仓库根目录 secrets.properties 读取签名密钥（该文件被 .gitignore 忽略，不会上传）。
+// 缺失时用空字符串占位，App 可编译，但对应签名在运行时不可用。
+val signingSecrets = Properties().apply {
+    val f = rootProject.file("../secrets.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun secretOf(key: String): String = (signingSecrets.getProperty(key) ?: "")
+    .replace("\\", "\\\\").replace("\"", "\\\"")
 
 android {
     namespace = "com.lynkco.diy"
@@ -14,6 +25,14 @@ android {
         targetSdk = 35
         versionCode = 17
         versionName = "0.13.2"
+
+        // 签名密钥由本地 secrets.properties 提供，不从源码硬编码
+        buildConfigField("String", "GRIC_APP_SECRET", "\"${secretOf("GRIC_APP_SECRET")}\"")
+        buildConfigField("String", "GRIC_AES_KEY", "\"${secretOf("GRIC_AES_KEY")}\"")
+        buildConfigField("String", "GRIC_AES_IV", "\"${secretOf("GRIC_AES_IV")}\"")
+        buildConfigField("String", "UAA_H5_SECRET", "\"${secretOf("UAA_H5_SECRET")}\"")
+        buildConfigField("String", "UAA_NATIVE_SECRET", "\"${secretOf("UAA_NATIVE_SECRET")}\"")
+        buildConfigField("String", "UAA_APP_SIGNATURE", "\"${secretOf("UAA_APP_SIGNATURE")}\"")
     }
 
     buildTypes {
@@ -30,6 +49,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"

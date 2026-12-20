@@ -3,6 +3,7 @@ package com.lynkco.diy.data
 import android.os.Build
 import android.util.Base64
 import android.util.Log
+import com.lynkco.diy.BuildConfig
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -45,10 +46,11 @@ class UaaClient {
         /** 个人中心 / 积分 / 签到 / 任务网关 */
         const val GW = "https://app-api-gw-toc.lynkco.com"
         private const val H5_KEY = "204644386"
-        private const val H5_SECRET = "QCl7udM3PB9cOIOwquwPglikFQnzJRsX"
+        // 密钥来自本地 secrets.properties（经 BuildConfig 注入），不在源码硬编码
+        private val H5_SECRET = BuildConfig.UAA_H5_SECRET
         /** 原生 Android 渠道（仅签名/签到等强风控接口放行，见 API_DOCUMENTATION §2.1.1） */
         private const val NATIVE_KEY = "203760416"
-        private const val NATIVE_SECRET = "e1msl9aqd101gfcjpo873hrs5jg752og"
+        private val NATIVE_SECRET = BuildConfig.UAA_NATIVE_SECRET
         private const val TENANT = "569001643002"
         const val APP_VERSION = "4.3.1"
 
@@ -411,7 +413,7 @@ class UaaClient {
             .put("appVersion", APP_VERSION).put("platform", "android").put("battery", "100")
             .put("isCharging", "4").put("isSetProxy", "true").put("isUsbDebug", "false")
             .put("isMockLocation", "false").put("isRoot", "false")
-            .put("appSignature", "4F8393A255313DE42799571ABDF33A60")
+            .put("appSignature", BuildConfig.UAA_APP_SIGNATURE)
             .put("channel", "%E5%90%89%E5%88%A9").put("screenResolution", "2400*1080")
             .put("brand", Build.BRAND.ifEmpty { "google" })
             .put("model", Build.MODEL.ifEmpty { "sdk_gphone64_arm64" })

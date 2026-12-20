@@ -4,6 +4,7 @@
 
 - 环境：JDK 17、Android SDK 35、Gradle 8.9（已含 wrapper）、Compose BOM 2024.12.01
 - 用 Android Studio 打开本目录即可构建；命令行：`./gradlew :app:assembleDebug`（Windows 用 `gradlew.bat`）
+- **构建前必须先配置密钥**：复制仓库根目录的 `secrets.properties.example` 为 `secrets.properties` 并填入你自己的密钥。`app/build.gradle.kts` 会读取它并注入 `BuildConfig`，源码中不含任何明文密钥；该文件已被 gitignore
 - 首次打开需用自己的领克账号登录（见顶层 README「快速开始」）
 - `app/src/main/assets/session.json` 仅为公共请求头模板，**不含任何账号凭据或车辆标识**
 - 车况样本 `sample_status.json` 与车模素材均已脱敏

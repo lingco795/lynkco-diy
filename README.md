@@ -5,6 +5,7 @@
 > ⚠️ **重要声明**
 > - 本项目逆向了吉利/领克私有云端接口，仅供技术研究与个人自用。请勿用于商业用途、大规模分发或任何违反服务条款的行为。由此产生的账号风控、服务中断等后果由使用者自行承担。
 > - **本项目不含任何个人凭据、车架号（VIN）、手机号、坐标或真实车牌**。所有示例数据均为脱敏假值。你必须使用**自己的领克账号**登录才能使用。
+> - **本项目不含任何签名密钥**。GRIC/UAA 的白盒密钥需使用者自行从官方 App 提取并在本地配置（见下方「密钥配置」）。源码、脚本与文档均以占位符表示。
 > - 接口与签名算法可能随官方 App 更新而失效，届时本项目也会不可用。
 
 ---
@@ -37,7 +38,21 @@ cd LynkCoApp
 
 > 仓库使用阿里云 Maven 镜像加速。若路径含中文导致 AGP 报错，在 `gradle.properties` 加一行 `android.overridePathCheck=true`。
 
-### 3. 登录
+### 3. 密钥配置（必做）
+项目**不附带任何签名密钥**。编译前需在仓库根目录创建 `secrets.properties`：
+
+```bash
+cp secrets.properties.example secrets.properties
+# 编辑 secrets.properties，把每个 <...> 占位符换成你从官方 App 提取的真实值
+```
+
+需要配置 6 项：`GRIC_APP_SECRET`、`GRIC_AES_KEY`、`GRIC_AES_IV`、`UAA_H5_SECRET`、`UAA_NATIVE_SECRET`、`UAA_APP_SIGNATURE`。
+
+- `secrets.properties` 已被 `.gitignore` 忽略，**不会上传**；模板 `secrets.properties.example` 可提交。
+- 密钥留空时 App 仍能编译，但对应签名在运行时不可用。
+- `scripts/` 下的 Python 脚本读取同一份文件；也可通过**同名环境变量**覆盖（优先级更高），便于 CI/本机不落盘。
+
+### 4. 登录
 首次打开会自动弹出登录页。输入你自己的领克账号手机号 → 完成滑块验证 → 短信验证码。登录成功后 App 会：
 1. 用你账号的 GRIC JWT 拉取你名下的车辆列表（`favorite-vehicles`）；
 2. 自动选取默认车辆的 VIN / 车系，绑定到后续所有请求；
@@ -61,7 +76,9 @@ cd LynkCoApp
 │           ├── data/               # 网络、签名、token、车辆目录、缓存
 │           ├── ui/                 # Compose 页面与组件
 │           └── domain/             # 状态模型
-├── docs/                      # 协议分析与开发文档（脱敏）
+├── secrets.properties.example # 密钥配置模板（可提交）
+├── secrets.properties         # 本机真实密钥（被 gitignore，绝不提交）
+├── docs/                      # 协议分析与开发文档（脱敏，密钥以占位符表示）
 │   ├── API_DOCUMENTATION.md       # 接口协议总览
 │   ├── 领克签名密钥链路分析.md
 │   ├── 领克Token续期方案.md
@@ -69,6 +86,7 @@ cd LynkCoApp
 │   ├── 领克控车指令速查.md
 │   └── 领克二创App开发清单.md
 ├── scripts/                   # 抓包/签名/素材处理辅助脚本（Python）
+│   └── secret_config.py           # 统一读取密钥（环境变量 / secrets.properties）
 └── tools_assets/              # 图标与车模原始素材（供再创作）
 ```
 

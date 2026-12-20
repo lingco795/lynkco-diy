@@ -14,6 +14,7 @@ import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+from secret_config import get  # noqa: E402
 
 # 21 个参与签名的请求头白名单（小写、字典序）
 SIGN_WHITELIST = [
@@ -26,9 +27,10 @@ SIGN_WHITELIST = [
 ]
 
 # WhiteBox 密钥（32 位十六进制字符串，直接作为 HMAC key，不做 hex 解码）
-GRIC_APP_SECRET = "e70024ed24bda3cbd4a6295ed3fac5aa"
-AES_KEY = "2cd8bafdd1c4789a"
-AES_IV = "765a61ce8a29a2e1"
+# 来自 secrets.properties / 环境变量，不在源码硬编码
+GRIC_APP_SECRET = get("GRIC_APP_SECRET", required=True)
+AES_KEY = get("GRIC_AES_KEY")
+AES_IV = get("GRIC_AES_IV")
 
 
 def build_string_to_sign(method: str, url: str, headers: dict, body: str = "") -> str:

@@ -18,6 +18,14 @@ capture/
 session_real.json
 *.log
 
+# 签名密钥（本地私有，模板 secrets.properties.example 可提交）
+secrets.properties
+*.env
+
+# Python 缓存
+__pycache__/
+*.pyc
+
 # 系统 / 编辑器
 .DS_Store
 Thumbs.db

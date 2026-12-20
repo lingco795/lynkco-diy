@@ -1,6 +1,7 @@
 package com.lynkco.diy.data
 
 import android.util.Base64
+import com.lynkco.diy.BuildConfig
 import java.security.MessageDigest
 import javax.crypto.Cipher
 import javax.crypto.Mac
@@ -12,10 +13,11 @@ import javax.crypto.spec.SecretKeySpec
  * 已用 432 条真机抓包验证 X-SIGNATURE 100% 匹配；GET 车况与 POST 控车共用同一套。
  */
 object GricSigner {
-    // WhiteBox 常量：32 位 hex 字符串直接作为 HMAC key，不要 hex 解码
-    private const val APP_SECRET = "e70024ed24bda3cbd4a6295ed3fac5aa"
-    private const val AES_KEY = "2cd8bafdd1c4789a"
-    private const val AES_IV = "765a61ce8a29a2e1"
+    // WhiteBox 常量：32 位 hex 字符串直接作为 HMAC key，不要 hex 解码。
+    // 密钥来自本地 secrets.properties（经 BuildConfig 注入），不在源码硬编码。
+    private val APP_SECRET = BuildConfig.GRIC_APP_SECRET
+    private val AES_KEY = BuildConfig.GRIC_AES_KEY
+    private val AES_IV = BuildConfig.GRIC_AES_IV
 
     /** 参与签名的 21 个请求头（小写、字典序） */
     val SIGN_WHITELIST = listOf(
