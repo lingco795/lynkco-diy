@@ -1,0 +1,137 @@
+{
+  "code": "0",
+  "data": {
+    "electricVehicleStatus": {
+      "averPowerConsumption": "0.0",
+      "chargerState": "0",
+      "chargeLevel": "0.0",
+      "chargeLidAcStatus": "2",
+      "chargeLidDcAcStatus": "2",
+      "chargeSts": "3"
+    },
+    "drivingBehaviourStatus": {
+      "gearAutoStatus": "0"
+    },
+    "runningStatus": {
+      "fuelLevelPct": "50",
+      "engineCoolantLevelStatus": "3",
+      "fuelLevel": "25.0",
+      "engineCoolantTemperature": "25.000",
+      "engineOilLevelStatus": "0",
+      "tripMeter1": "12000.0",
+      "tripMeter2": "300.0",
+      "avgSpeed": "42",
+      "aveFuelConsumption": "7.1"
+    },
+    "climateStatus": {
+      "winPosPassengerRear": "0",
+      "winPosDriver": "0",
+      "rrVentDetail": "0",
+      "rlVentDetail": "0",
+      "curtainPos": "0",
+      "climateOverHeatProActive": "false",
+      "fragItems": [
+        {
+          "code": 0,
+          "id": 1
+        },
+        {
+          "code": 0,
+          "id": 2
+        },
+        {
+          "code": 0,
+          "id": 3
+        },
+        {
+          "code": 0,
+          "id": 4
+        },
+        {
+          "code": 0,
+          "id": 5
+        }
+      ],
+      "steerWhlHeatingSts": "0",
+      "winPosPassenger": "0",
+      "drvVentDetail": "0",
+      "winPosDriverRear": "0",
+      "interiorTemp": "24.000",
+      "passVentDetail": "0",
+      "rlHeatLv": "0",
+      "sunroofPos": "0",
+      "fragNumber": 5,
+      "passHeatLv": "0",
+      "sunroofOpenStatus": "1",
+      "drvHeatLv": "0",
+      "defrost": "false",
+      "airBlowerActive": "false",
+      "rrHeatLv": "0",
+      "fragActive": 0,
+      "preClimateActive": "false"
+    },
+    "updateTime": "1767229200000",
+    "drivingSafetyStatus": {
+      "doorLockStatusDriverRear": "1",
+      "centralLockingStatus": "1",
+      "doorOpenStatusPassengerRear": "0",
+      "doorLockStatusPassenger": "1",
+      "doorOpenStatusDriver": "0",
+      "trunkLockStatus": "1",
+      "electricParkBrakeStatus": "1",
+      "doorLockStatusDriver": "1",
+      "engineHoodOpenStatus": "0",
+      "doorOpenStatusDriverRear": "0",
+      "tankFlapStatus": "2",
+      "doorOpenStatusPassenger": "0",
+      "doorLockStatusPassengerRear": "1",
+      "trunkOpenStatus": "0"
+    },
+    "basic": {
+      "parkComfortState": "0",
+      "strangerModeActive": "false",
+      "parkTime": "1767225600000",
+      "journalLogState": "1",
+      "usageMode": "0",
+      "engineStatus": "1",
+      "position": {
+        "latitude": 30.00000,
+        "posCanBeTrusted": "true",
+        "carLocatorStatUploadEn": "true",
+        "marsCoordinates": "false",
+        "longitude": 120.00000
+      },
+      "distanceToEmpty": "300",
+      "carMode": "0",
+      "speed": "0.0"
+    },
+    "temStatus": {
+      "powerMode": "1"
+    },
+    "pollutionStatus": {
+      "interiorPM25Level": "0"
+    },
+    "additionalMaintenanceStatus": {
+      "daysToService": "180",
+      "odometer": "12000.000",
+      "brakeFluidLevelStatus": "3",
+      "tyreTempDriverRear": "32.000",
+      "tyreTempPassengerRear": "32.000",
+      "tyreTempDriver": "39.000",
+      "voltage": "11.900",
+      "distanceToService": "5000",
+      "tyreStatusPassenger": "250.000",
+      "tyreStatusPassengerRear": "250.000",
+      "tyreStatusDriverRear": "250.000",
+      "tyreStatusDriver": "250.000",
+      "tyreTempPassenger": "42.000",
+      "washerFluidLevelStatus": "1"
+    }
+  },
+  "debug": {
+    "bizName": "ms-mobile-adapter-service",
+    "time": 1767229200000,
+    "traceId": "00000000-0000-0000-0000-000000000000"
+  },
+  "msg": "操作成功"
+}

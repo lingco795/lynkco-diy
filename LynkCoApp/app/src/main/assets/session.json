@@ -1,0 +1,18 @@
+{
+  "headers": {
+    "X-TENANT-ID": "LYNKCO",
+    "X-PLATFORM": "Android",
+    "X-SALES-PLATFORM": "LYNKCO",
+    "X-DEVICE-BRAND": "oneplus",
+    "X-DEVICE-MODEL": "PLK110",
+    "X-DEVICE-OS-VERSION": "Android 15",
+    "X-APP-VERSION": "4.3.0",
+    "X-APP-ID": "GEELYCNCH001M0001",
+    "ACCEPT": "application/json; charset=UTF-8",
+    "Content-Type": "application/json; charset=UTF-8",
+    "ACCEPT-LANGUAGE": "zh_CN",
+    "X-API-SIGNATURE-VERSION": "2.1"
+  },
+  "vin": "",
+  "note": "公开模板：仅含公共设备/应用头，不含任何账号凭据或车辆标识。登录成功后 JWT 由 TokenStore 提供，VIN 在运行时从本人账号的车辆列表拉取并填入。"
+}

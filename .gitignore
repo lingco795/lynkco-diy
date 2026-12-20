@@ -1,0 +1,25 @@
+# Gradle / Android 构建产物
+*.apk
+*.aab
+build/
+.gradle/
+.kotlin/
+local.properties
+.idea/
+*.iml
+.externalNativeBuild/
+.cxx/
+
+# 凭据与本机数据（严禁提交）
+captures/
+capture/
+*.jks
+*.keystore
+session_real.json
+*.log
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
